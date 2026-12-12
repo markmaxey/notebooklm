@@ -1,6 +1,6 @@
 # NotebookBridge: Universal Knowledge Ingestion Software Factory
 
-[![Release](https://img.shields.io/badge/version-2.8.0-blue.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/version-2.9.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/markmaxey/notebookbridge/ci.yml)](https://github.com/markmaxey/notebookbridge/actions)
 
@@ -78,9 +78,60 @@ Detailed architectural documentation, C4 diagrams, and 4+1 View Models are locat
 
 ## 📦 Installation & Setup
 
+### Quick Start Package Installation Matrix
+
+Choose your preferred installation method:
+
+| Platform / Method | Package Type | Quick Installation Command |
+| :--- | :--- | :--- |
+| **APT (Debian / Ubuntu)** | `.deb` Package | `sudo apt install ./notebookbridge_2.9.0-1_all.deb` |
+| **YUM / DNF (RHEL / Fedora / Rocky)** | `.rpm` Package | `sudo dnf localinstall notebookbridge-2.9.0-1.x86_64.rpm` (or `sudo yum localinstall ...`) |
+| **Pip Wheel (Python PyPI)** | `.whl` Wheel | `pip install notebookbridge-2.9.0-py3-none-any.whl` (or `pipx install ...`) |
+| **Docker Container** | OCI Container | `docker run --rm -it ghcr.io/markmaxey/notebookbridge:latest --help` |
+| **Podman Container** | OCI Container | `podman run --rm -it ghcr.io/markmaxey/notebookbridge:latest --help` |
+
+#### Detailed Installation Commands
+
+##### A. Installing via APT (Debian, Ubuntu, Linux Mint)
+Download the `.deb` release package from [GitHub Releases](https://github.com/markmaxey/notebookbridge/releases) and install via `apt`:
+```bash
+sudo apt update
+sudo apt install ./notebookbridge_2.9.0-1_all.deb
+```
+
+##### B. Installing via YUM / DNF (RHEL, Fedora, Rocky Linux, AlmaLinux)
+Download the `.rpm` release package from [GitHub Releases](https://github.com/markmaxey/notebookbridge/releases) and install via `dnf` or `yum`:
+```bash
+sudo dnf localinstall notebookbridge-2.9.0-1.x86_64.rpm
+# Or on older YUM systems:
+# sudo yum localinstall notebookbridge-2.9.0-1.x86_64.rpm
+```
+
+##### C. Installing Python Wheel via Pip or Pipx
+Download the Python `.whl` wheel file from [GitHub Releases](https://github.com/markmaxey/notebookbridge/releases) or build with `uv build`:
+```bash
+# Direct pip installation into active Python environment:
+pip install notebookbridge-2.9.0-py3-none-any.whl
+
+# Or isolated application installation via pipx:
+pipx install notebookbridge-2.9.0-py3-none-any.whl
+```
+
+##### D. Running via Docker or Podman
+Run NotebookBridge in an isolated container without local Python dependencies:
+```bash
+# Docker:
+docker run --rm -it ghcr.io/markmaxey/notebookbridge:latest --help
+
+# Podman:
+podman run --rm -it ghcr.io/markmaxey/notebookbridge:latest --help
+```
+
+---
+
 ### Standalone Executables & Packages (Non-Technical Users)
-Download the latest v2.8.0 executable or package for your OS from [GitHub Releases](https://github.com/markmaxey/notebookbridge/releases):
-- **Windows**: `notebookbridge-windows-x64.exe` / `.msi`
+Download the latest v2.9.0 executable or package for your OS from [GitHub Releases](https://github.com/markmaxey/notebookbridge/releases):
+- **Windows**: `notebookbridge-windows-x64.exe`
 - **macOS**: `notebookbridge-macos.dmg`
 - **Linux**: `notebookbridge-linux-x64` / `.deb` / `.rpm`
 
