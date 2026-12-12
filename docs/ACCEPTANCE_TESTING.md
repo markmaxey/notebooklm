@@ -134,14 +134,14 @@ The acceptance test suite executes **without mocks** using real underlying syste
 
 | Installation / Scope | One-Line Command | Description |
 | :--- | :--- | :--- |
-| **APT (Debian / Ubuntu)** | `sudo apt install ./notebookbridge_2.9.0-1_all.deb` | Native DEB package installation. |
-| **YUM / DNF (RHEL / Fedora / Rocky)** | `sudo dnf localinstall notebookbridge-2.9.0-1.x86_64.rpm` | Native RPM package installation. |
-| **Pip Wheel (PyPI / Wheel)** | `pip install notebookbridge-2.9.0-py3-none-any.whl` | Direct Python wheel installation via `pip`. |
+| **APT (Debian / Ubuntu)** | `sudo apt install ./notebookbridge_3.0.0-1_all.deb` | Native DEB package installation. |
+| **YUM / DNF (RHEL / Fedora / Rocky)** | `sudo dnf localinstall notebookbridge-3.0.0-1.x86_64.rpm` | Native RPM package installation. |
+| **Pip Wheel (PyPI / Wheel)** | `pip install notebookbridge-3.0.0-py3-none-any.whl` | Direct Python wheel installation via `pip`. |
 | **Docker Container** | `docker run --rm -it ghcr.io/markmaxey/notebookbridge:latest` | Zero-installation Docker container runtime. |
 | **Podman Container** | `podman run --rm -it ghcr.io/markmaxey/notebookbridge:latest` | Container runtime via Podman. |
 | **SPDX 2.3 JSON SBOM Metadata** | Download `sbom.spdx.json` from [GitHub Releases](https://github.com/markmaxey/notebookbridge/releases) | Machine-readable Software Bill of Materials (SBOM) published with every release. |
 | **Published Package Availability Probe** | `NOTEBOOKLM_CHECK_PUBLISHED=true uv run pytest tests/e2e/smoke/test_published_packages_probe.py -v --no-cov` | Verifies published release assets (.deb, .rpm, .whl, binaries, ghcr.io) exist and are downloadable via HTTP HEAD. |
-| **Standalone Package Probe Script** | `uv run python scripts/verify_published_packages.py --tag v2.9.0` | CLI verification script probing release asset availability without full binary downloads. |
+| **Standalone Package Probe Script** | `uv run python scripts/verify_published_packages.py --tag v3.0.0` | CLI verification script probing release asset availability without full binary downloads. |
 | **All Offline / Mock Tests** (Default) | `uv run pytest` | Runs all 320+ offline unit, integration, and CLI mock tests with 80%+ coverage gate. Live tests skip automatically. |
 | **All Offline / Mock Tests** (Fast, No Cov) | `uv run pytest --no-cov` | Fast offline test execution bypassing coverage checks. |
 | **All Live Tests** (Acceptance + Probes) | `NOTEBOOKLM_LIVE_TEST=true NOTEBOOKLM_LIVE_SMOKE=true NOTEBOOKLM_LIVE_MULTI_SOURCE=true uv run pytest tests/step_defs/test_live_acceptance.py tests/e2e/smoke/test_notebooklm_live_probe.py -v --no-cov` | Executes all unmocked live acceptance workflows and Google NotebookLM canary probes. |

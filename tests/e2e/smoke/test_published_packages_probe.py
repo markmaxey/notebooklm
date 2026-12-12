@@ -9,7 +9,7 @@ from scripts.verify_published_packages import verify_published_assets
 @pytest.mark.smoke
 def test_published_packages_probe_mock_mode():
     """Verify published packages verification probe works in mock mode."""
-    res = verify_published_assets(repo="markmaxey/notebookbridge", tag="v2.9.0", mock_mode=True)
+    res = verify_published_assets(repo="markmaxey/notebookbridge", tag="v3.0.0", mock_mode=True)
     assert res["status"] == "ok"
     assert len(res["assets"]) >= 4
     for asset in res["assets"]:
@@ -18,12 +18,12 @@ def test_published_packages_probe_mock_mode():
 
 @pytest.mark.live_smoke
 def test_published_packages_probe_live():
-    """Opt-in live probe verifying v2.9.0 published assets on GitHub Releases."""
+    """Opt-in live probe verifying v3.0.0 published assets on GitHub Releases."""
     if not os.getenv("NOTEBOOKLM_CHECK_PUBLISHED") and not os.getenv("NOTEBOOKLM_LIVE_SMOKE"):
         pytest.skip(
             "Opt-in live published package probe skipped. Set NOTEBOOKLM_CHECK_PUBLISHED=true."
         )
 
-    res = verify_published_assets(repo="markmaxey/notebookbridge", tag="v2.9.0", mock_mode=False)
+    res = verify_published_assets(repo="markmaxey/notebookbridge", tag="v3.0.0", mock_mode=False)
     assert res["status"] == "ok", f"Release metadata query failed: {res.get('error')}"
-    assert len(res["assets"]) > 0, "No assets found in release v2.9.0"
+    assert len(res["assets"]) > 0, "No assets found in release v3.0.0"

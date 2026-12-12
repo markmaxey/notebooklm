@@ -9,13 +9,13 @@ from argparse import ArgumentParser
 from typing import Any
 
 DEFAULT_REPO = "markmaxey/notebookbridge"
-DEFAULT_TAG = "v2.9.0"
+DEFAULT_TAG = "v3.0.0"
 
 
 def check_url_head(url: str, timeout: float = 10.0) -> tuple[bool, int]:
     """Issue HTTP HEAD request to verify resource exists (returns HTTP 200/302)."""
     req = urllib.request.Request(url, method="HEAD")  # noqa: S310
-    req.add_header("User-Agent", "NotebookBridge-Package-Verifier/2.9.0")
+    req.add_header("User-Agent", "NotebookBridge-Package-Verifier/3.0.0")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
             return resp.status in (200, 301, 302), resp.status
@@ -37,18 +37,18 @@ def verify_published_assets(
             "repo": repo,
             "tag": tag,
             "assets": [
-                {"name": "notebookbridge_2.9.0-1_all.deb", "available": True, "status": 200},
-                {"name": "notebookbridge-2.9.0-1.x86_64.rpm", "available": True, "status": 200},
-                {"name": "notebookbridge-2.9.0-py3-none-any.whl", "available": True, "status": 200},
-                {"name": "notebookbridge-2.9.0.tar.gz", "available": True, "status": 200},
+                {"name": "notebookbridge_3.0.0-1_all.deb", "available": True, "status": 200},
+                {"name": "notebookbridge-3.0.0-1.x86_64.rpm", "available": True, "status": 200},
+                {"name": "notebookbridge-3.0.0-py3-none-any.whl", "available": True, "status": 200},
+                {"name": "notebookbridge-3.0.0.tar.gz", "available": True, "status": 200},
                 {"name": "sbom.spdx.json", "available": True, "status": 200},
             ],
             "ghcr_container": {"available": True, "status": 200},
         }
 
     api_url = f"https://api.github.com/repos/{repo}/releases/tags/{tag}"
-    req = urllib.request.Request(api_url)
-    req.add_header("User-Agent", "NotebookBridge-Package-Verifier/2.9.0")
+    req = urllib.request.Request(api_url)  # noqa: S310
+    req.add_header("User-Agent", "NotebookBridge-Package-Verifier/3.0.0")
     req.add_header("Accept", "application/vnd.github.v3+json")
 
     assets_checked: list[dict[str, Any]] = []
@@ -82,7 +82,7 @@ def main() -> None:
     """CLI Entrypoint for verifying published packages."""
     parser = ArgumentParser(description="Verify published packages and container availability")
     parser.add_argument("--repo", default=DEFAULT_REPO, help="GitHub repo slug (owner/repo)")
-    parser.add_argument("--tag", default=DEFAULT_TAG, help="Release tag (e.g. v2.9.0)")
+    parser.add_argument("--tag", default=DEFAULT_TAG, help="Release tag (e.g. v3.0.0)")
     parser.add_argument("--mock", action="store_true", help="Run in offline mock mode")
     args = parser.parse_args()
 
