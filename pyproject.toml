@@ -42,6 +42,7 @@ dev = [
     { include-group = "audit" },
 ]
 audit = [
+    "bandit>=1.7.10",
     "pip-audit>=2.10.1",
 ]
 lint = [
@@ -54,6 +55,14 @@ test = [
     "pytest-bdd>=9.0.1",
     "pytest-cov>=7.1.0",
 ]
+
+[tool.notebookbridge.ast_security]
+enabled_rules = ["S108", "S307", "S602"]
+auto_fix = true
+
+[tool.bandit]
+targets = ["src"]
+skips = ["B101", "B107", "B108", "B310", "B314", "B404", "B405", "B603"]
 
 [tool.uv]
 default-groups = ["dev"]
@@ -83,6 +92,10 @@ ignore = [
     "ANN",      # annotations optional in tests
     "INP001",   # implicit namespace package
     "S310",     # urllib open allowed in tests
+]
+"src/notebookbridge/services/ast_security_service.py" = [
+    "N802",     # visit_Call and visit_Constant AST visitor method name overrides
+    "S108",     # hardcoded temp directory check strings in AST analyzer
 ]
 "src/notebookbridge/extractors/media.py" = [
     "S310",     # urllib open allowed for YouTube transcript check
