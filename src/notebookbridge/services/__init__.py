@@ -18,6 +18,7 @@ from notebookbridge.services.notebook_consolidation import (
     MultiNotebookConsolidationResult,
 )
 from notebookbridge.services.parallel_extractor import BatchExtractionResult, ParallelExtractor
+from notebookbridge.services.payload_cache import CacheLookupResult, PayloadCache
 from notebookbridge.services.policy import EthicalCrawlingPolicy
 from notebookbridge.services.pruning_service import SourcePruningEngine
 from notebookbridge.services.redundancy_pruning import RedundancyPruningService
@@ -45,6 +46,7 @@ __all__ = [
     "BundleOptimizer",
     "CVEAuditResult",
     "CVEAuditService",
+    "CacheLookupResult",
     "CompactionResult",
     "ConsolidationMode",
     "ConsolidationService",
@@ -55,6 +57,7 @@ __all__ = [
     "MultiNotebookConsolidationEngine",
     "MultiNotebookConsolidationResult",
     "ParallelExtractor",
+    "PayloadCache",
     "PipelineEvent",
     "PreflightValidator",
     "RedundancyPruningService",
