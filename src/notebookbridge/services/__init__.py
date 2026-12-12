@@ -15,6 +15,7 @@ from notebookbridge.services.notebook_consolidation import (
     MultiNotebookConsolidationEngine,
     MultiNotebookConsolidationResult,
 )
+from notebookbridge.services.payload_cache import CacheLookupResult, PayloadCache
 from notebookbridge.services.policy import EthicalCrawlingPolicy
 from notebookbridge.services.pruning_service import SourcePruningEngine
 from notebookbridge.services.redundancy_pruning import RedundancyPruningService
@@ -37,6 +38,7 @@ from notebookbridge.services.web_discovery import WebCandidateResource, WebResou
 __all__ = [
     "BenchmarkResult",
     "BundleOptimizer",
+    "CacheLookupResult",
     "CompactionResult",
     "ConsolidationMode",
     "ConsolidationService",
@@ -46,6 +48,7 @@ __all__ = [
     "HardenedEventHub",
     "MultiNotebookConsolidationEngine",
     "MultiNotebookConsolidationResult",
+    "PayloadCache",
     "PipelineEvent",
     "PreflightValidator",
     "RedundancyPruningService",
