@@ -1,5 +1,6 @@
 """Domain services module."""
 
+from notebookbridge.services.ast_security_service import ASTSecurityReport, ASTSecurityService
 from notebookbridge.services.benchmarks import BenchmarkResult, SystemBenchmarkRunner
 from notebookbridge.services.bundle_optimizer import BundleOptimizer
 from notebookbridge.services.consolidation import ConsolidationMode, ConsolidationService
@@ -35,6 +36,8 @@ from notebookbridge.services.validation import PreflightValidator, ValidationRes
 from notebookbridge.services.web_discovery import WebCandidateResource, WebResourceDiscoveryService
 
 __all__ = [
+    "ASTSecurityReport",
+    "ASTSecurityService",
     "BenchmarkResult",
     "BundleOptimizer",
     "CompactionResult",
