@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+RUN_LIVE=false
+if [[ "${1:-}" == "--live" ]] || [[ "${RUN_LIVE_TESTS:-}" == "true" ]]; then
+    RUN_LIVE=true
+fi
+
 echo "=== 1. Checking Dependencies & Lockfile ==="
 uv sync --all-groups
 
@@ -13,7 +18,7 @@ uv run ruff format --check .
 echo "=== 4. Running Type Checker (ty) ==="
 uv run ty check
 
-echo "=== 5. Running Full Pytest Test Suite ==="
+echo "=== 5. Running Full Pytest Test Suite (Offline & Mock) ==="
 uv run pytest
 
 echo "=== 6. Evaluating CI Security Vulnerability Gate ==="
@@ -24,5 +29,10 @@ validate-mermaid docs/architecture/*.md
 
 echo "=== 8. Verifying Release Assets Probe (Mock Mode) ==="
 uv run python scripts/verify_published_packages.py --mock
+
+if [ "$RUN_LIVE" = true ]; then
+    echo "=== 9. Running Opt-In Zero-PII Live Acceptance & Canary Probes ==="
+    NOTEBOOKLM_LIVE_TEST=true NOTEBOOKLM_LIVE_SMOKE=true NOTEBOOKLM_LIVE_MULTI_SOURCE=true uv run pytest tests/step_defs/test_live_acceptance.py tests/e2e/smoke/test_notebooklm_live_probe.py -v --no-cov
+fi
 
 echo "=== ✅ All Local Validation Gates Passed Successfully ==="
