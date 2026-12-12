@@ -41,6 +41,7 @@ def verify_published_assets(
                 {"name": "notebookbridge-2.9.0-1.x86_64.rpm", "available": True, "status": 200},
                 {"name": "notebookbridge-2.9.0-py3-none-any.whl", "available": True, "status": 200},
                 {"name": "notebookbridge-2.9.0.tar.gz", "available": True, "status": 200},
+                {"name": "sbom.spdx.json", "available": True, "status": 200},
             ],
             "ghcr_container": {"available": True, "status": 200},
         }

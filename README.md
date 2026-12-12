@@ -25,7 +25,7 @@ An automated, fault-tolerant, idempotent software factory for populating Google 
 - **Fault-Tolerant & Idempotent**: Atomic state checkpoints (`state.json`), exponential backoff retries (`tenacity`), circuit breakers, and an isolated `errors.log` quarantine ensure crashed runs resume cleanly.
 - **Obsidian & Logseq Vault Export**: Generates structured, local Markdown archives (`~/NotebookLM_Archives/`) formatted with YAML front matter, sanitized filenames, and Obsidian `[[wikilinks]]`.
 - **100% PII Safe & Local-First**: Personal details remain local on your device; 1-click anonymized GitHub bug reporting URL generator with scrubbed support bundles (`diagnostics.zip`).
-- **Package Distribution Matrix**: Native executables (.exe, .dmg), Docker containers (`ghcr.io`), `.deb`/`.rpm` Linux packages, `npm` wrappers, and SPDX SBOM metadata.
+- **Package Distribution Matrix**: Native executables (`.exe`, `.dmg`), Docker containers (`ghcr.io`), `.deb`/`.rpm` Linux packages, Python wheels (`.whl`), and SPDX 2.3 JSON SBOM metadata (`sbom.spdx.json` published as a GitHub Release asset).
 
 ---
 

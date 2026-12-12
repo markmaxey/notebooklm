@@ -11,6 +11,9 @@ OUTPUT_DIR="dist"
 PACKAGE_NAME="notebookbridge"
 VERSION="2.9.0"
 
+echo "=== Generating SPDX 2.3 JSON SBOM ==="
+uv run python -c "from notebookbridge.packaging.sbom import SPDXSBOMGenerator; SPDXSBOMGenerator().export_sbom_json('dist/sbom.spdx.json')"
+
 echo "=== Checking native packaging toolchain availability ==="
 
 # Check RPM build capability
