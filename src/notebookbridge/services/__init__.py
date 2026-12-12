@@ -3,6 +3,7 @@
 from notebookbridge.services.benchmarks import BenchmarkResult, SystemBenchmarkRunner
 from notebookbridge.services.bundle_optimizer import BundleOptimizer
 from notebookbridge.services.consolidation import ConsolidationMode, ConsolidationService
+from notebookbridge.services.cve_audit_service import CVEAuditResult, CVEAuditService
 from notebookbridge.services.deduplication_service import DeduplicationService
 from notebookbridge.services.event_hub import EventHub, PipelineEvent
 from notebookbridge.services.hardened_event_hub import HardenedEventHub
@@ -37,6 +38,8 @@ from notebookbridge.services.web_discovery import WebCandidateResource, WebResou
 __all__ = [
     "BenchmarkResult",
     "BundleOptimizer",
+    "CVEAuditResult",
+    "CVEAuditService",
     "CompactionResult",
     "ConsolidationMode",
     "ConsolidationService",
