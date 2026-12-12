@@ -1,19 +1,26 @@
-name: Release Multi-Platform Executables
+name: Release Build & GitHub Release
 
 on:
   push:
     tags: [ 'v*' ]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  release-build:
+  build-executables:
     name: Build Standalone Binary (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        include:
+          - os: ubuntu-latest
+            asset_name: notebooklm-linux-x86_64
+          - os: windows-latest
+            asset_name: notebooklm-windows-x86_64.exe
+          - os: macos-latest
+            asset_name: notebooklm-macos-x86_64
     steps:
       - uses: actions/checkout@v4
       - name: Install uv
@@ -26,8 +33,63 @@ jobs:
         run: uv sync --all-groups
       - name: Build PyInstaller Binary
         run: uv run pyinstaller packaging/notebooklm.spec --noconfirm --clean
-      - name: Upload Release Executable Artifact
+      - name: Rename Executable for Release Asset
+        shell: bash
+        run: |
+          mkdir -p release_assets
+          if [ "${{ matrix.os }}" = "windows-latest" ]; then
+            cp dist/notebooklm.exe release_assets/${{ matrix.asset_name }}
+          else
+            cp dist/notebooklm release_assets/${{ matrix.asset_name }}
+          fi
+      - name: Upload Executable Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: notebooklm-release-${{ matrix.os }}
-          path: dist/notebooklm*
+          name: binary-${{ matrix.os }}
+          path: release_assets/*
+
+  build-package:
+    name: Build Python Wheel & Source Package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Set up Python
+        run: uv python install
+      - name: Install dependencies
+        run: uv sync --all-groups
+      - name: Build Wheel and Source Distribution
+        run: uv build
+      - name: Upload Package Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-package
+          path: dist/*
+
+  publish-release:
+    name: Create & Publish GitHub Release
+    needs: [build-executables, build-package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Executables Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release_dist
+          pattern: binary-*
+          merge-multiple: true
+      - name: Download Python Package Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: python-package
+          path: release_dist
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release_dist/*
+          generate_release_notes: true
