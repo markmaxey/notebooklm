@@ -110,20 +110,24 @@ To maintain long-term maintainability, testability, and architecture hygiene, `n
 
 ## 3. Toolchain & Quality Verification Gate (`modern-python`)
 
-The project uses modern Python tooling exclusively (`uv`, `ty`, `ruff`, `pytest-bdd`, `prek`).
+The project uses modern Python tooling exclusively (`uv`, `ty`, `ruff`, `pytest-bdd`, `prek`) orchestrated via `./scripts/validate_all.sh`.
 
 ```mermaid
 flowchart LR
     subgraph DeveloperWorkspace ["Developer Local Environment"]
-        CODE_EDIT["Source Code Edits<br/>(src/notebooklm/)"]
+        CODE_EDIT["Source Code Edits<br/>(src/notebookbridge/)"]
         FEATURE_EDIT["Gherkin Feature Edits<br/>(tests/features/)"]
     end
 
-    subgraph VerificationGate ["Automated Verification Gate (uv run)"]
-        PYTEST["1. uv run pytest<br/>(pytest-bdd & pytest-cov >= 80%)"]
-        TY_CHECK["2. uv run ty check<br/>(Static Type Checking)"]
-        RUFF_LINT["3. uv run ruff check .<br/>(Linting)"]
-        RUFF_FMT["4. uv run ruff format --check .<br/>(Code Formatting)"]
+    subgraph VerificationGate ["Unified Local Validation Gate (./scripts/validate_all.sh)"]
+        SYNC_DEPS["1. uv sync --all-groups"]
+        RUFF_LINT["2. uv run ruff check ."]
+        RUFF_FMT["3. uv run ruff format --check ."]
+        TY_CHECK["4. uv run ty check"]
+        PYTEST["5. uv run pytest (BDD & 80%+ cov)"]
+        SECURITY_GATE["6. CISecurityGate evaluation"]
+        MERMAID_VAL["7. validate-mermaid docs/architecture/*.md"]
+        RELEASE_PROBE["8. Release Assets Probe (--mock)"]
     end
 
     subgraph PreCommitHooks ["Pre-commit Security & Guardrails (prek)"]

@@ -143,6 +143,7 @@ The acceptance test suite executes **without mocks** using real underlying syste
 | **Published Package Availability Probe** | `NOTEBOOKLM_CHECK_PUBLISHED=true uv run pytest tests/e2e/smoke/test_published_packages_probe.py -v --no-cov` | Verifies published release assets (.deb, .rpm, .whl, binaries, ghcr.io) exist and are downloadable via HTTP HEAD. |
 | **Standalone Package Probe Script** | `uv run python scripts/verify_published_packages.py --tag v3.0.0` | CLI verification script probing release asset availability without full binary downloads. |
 | **All Offline / Mock Tests** (Default) | `uv run pytest` | Runs all 320+ offline unit, integration, and CLI mock tests with 80%+ coverage gate. Live tests skip automatically. |
+| **All Local Pre-Commit Validation Gates** | `./scripts/validate_all.sh` | Executes full local build validation suite (dependencies, ruff linting, ruff formatting, ty type check, pytest, security gate, mermaid validation, release probe). |
 | **All Offline / Mock Tests** (Fast, No Cov) | `uv run pytest --no-cov` | Fast offline test execution bypassing coverage checks. |
 | **All Live Tests** (Acceptance + Probes) | `NOTEBOOKLM_LIVE_TEST=true NOTEBOOKLM_LIVE_SMOKE=true NOTEBOOKLM_LIVE_MULTI_SOURCE=true uv run pytest tests/step_defs/test_live_acceptance.py tests/e2e/smoke/test_notebooklm_live_probe.py -v --no-cov` | Executes all unmocked live acceptance workflows and Google NotebookLM canary probes. |
 | **Entire Test Suite** (Offline + Live All-In-One) | `NOTEBOOKLM_LIVE_TEST=true NOTEBOOKLM_LIVE_SMOKE=true NOTEBOOKLM_LIVE_MULTI_SOURCE=true uv run pytest -v --no-cov` | Executes every single test (all 323+ offline and live tests combined). |
@@ -198,7 +199,13 @@ export NOTEBOOKLM_LIVE_MULTI_SOURCE=true
 
 #### Part 1: Running All Offline & Mock Test Suites
 
-1. **Run All Offline/Mock Tests (Standard CI Mode with Coverage Gate)**:
+1. **Run Complete Pre-Commit Local Validation Gate**:
+   ```bash
+   ./scripts/validate_all.sh
+   ```
+   *Executes dependencies check, ruff linter & formatter, ty type checking, pytest suite, CI security vulnerability gate, Mermaid diagram validation, and release asset mock probe in a single command prior to committing.*
+
+2. **Run All Offline/Mock Tests (Standard CI Mode with Coverage Gate)**:
    ```bash
    uv run pytest
    ```

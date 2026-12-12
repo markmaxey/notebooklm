@@ -160,10 +160,8 @@ uv sync --all-groups
 # Install Playwright browser engines
 uv run playwright install
 
-# Run verification suite
-uv run pytest
-uv run ty check
-uv run ruff check .
+# Run complete local verification suite (pre-commit quality gate)
+./scripts/validate_all.sh
 ```
 
 ---
