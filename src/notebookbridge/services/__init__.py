@@ -3,6 +3,7 @@
 from notebookbridge.services.ast_security_service import ASTSecurityReport, ASTSecurityService
 from notebookbridge.services.benchmarks import BenchmarkResult, SystemBenchmarkRunner
 from notebookbridge.services.bundle_optimizer import BundleOptimizer
+from notebookbridge.services.ci_security_gate import CISecurityGate, CISecurityReport
 from notebookbridge.services.consolidation import ConsolidationMode, ConsolidationService
 from notebookbridge.services.cve_audit_service import CVEAuditResult, CVEAuditService
 from notebookbridge.services.deduplication_service import DeduplicationService
@@ -44,6 +45,8 @@ __all__ = [
     "BatchExtractionResult",
     "BenchmarkResult",
     "BundleOptimizer",
+    "CISecurityGate",
+    "CISecurityReport",
     "CVEAuditResult",
     "CVEAuditService",
     "CacheLookupResult",

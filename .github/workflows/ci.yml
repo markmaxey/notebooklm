@@ -29,3 +29,6 @@ jobs:
           uv run ruff format --check .
           uv run ty check src/
           uv run pytest
+      - name: Run CI Security Vulnerability Gate
+        run: |
+          uv run python -c "from notebookbridge.services.ci_security_gate import CISecurityGate; gate = CISecurityGate(); report = gate.evaluate_vulnerabilities(); exit(report.exit_code)"
