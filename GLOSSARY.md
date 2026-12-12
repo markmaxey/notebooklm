@@ -322,6 +322,34 @@ A local archive exporter service (`LocalNotebookExporter`) that retrieves all so
 
 A selector resilience wrapper for `PlaywrightNotebookLMGateway` that provides dynamic fallback selector chains, pre-flight DOM validation, and diagnostic DOM snapshotting when external web interfaces undergo structural updates.
 
+#### Ethical Performance Acceleration Engine (Domain Service)
+
+An execution optimizer that accelerates multi-format document extraction, web fetching, and source compaction via parallel worker pools, async streaming, and content-addressed payload caching while strictly respecting ethical crawling rules (`robots.txt` compliance, rate limiting, and Fair Use limits).
+
+#### Parallel Worker Pool (Infrastructure Adapter / Concurrency)
+
+A high-throughput concurrency manager using `concurrent.futures` and `asyncio` task pools to process multi-format document parsing and network requests in parallel without exceeding system thread bounds or domain crawl delays.
+
+#### Content-Addressed Payload Cache (Domain Service / Performance)
+
+An in-memory and disk-backed cache using content SHA-256 digests to store extracted document artifacts, preventing redundant re-parsing and duplicate network requests during ingestion runs.
+
+#### Zero-Copy Streaming Compactor (Domain Service / Performance)
+
+A memory-efficient text compaction pipeline that streams large document bundles through paragraph deduplication and boilerplate scrubbing filters without loading entire large document trees into memory simultaneously.
+
+#### Automated CVE Remediation Engine (Infrastructure / Build Automation)
+
+A build-time security component (`pip-audit` + `uv lock`) that automatically scans Python project dependencies for known CVE vulnerabilities, bumps affected packages to non-vulnerable versions, and re-verifies quality gates (`pytest`, `ty check`, `ruff check`).
+
+#### AST Security Analysis Guard (Infrastructure / Code Quality)
+
+A static security checker (`bandit` + `ruff` security rules) integrated into local pre-commit hooks and CI pipelines that detects and auto-fixes AST-level code security flaws (e.g. unsafe temp files, shell injections, weak crypto algorithms).
+
+#### CI Security Vulnerability Gate (Infrastructure / CI/CD)
+
+A GitHub Actions workflow step ([.github/workflows/ci.yml](.github/workflows/ci.yml)) and local build gate ([scripts/build_packages.sh](scripts/build_packages.sh)) that halts build execution and generates diagnostic remediation logs whenever un-remediated high-severity security flaws or CVEs are introduced.
+
 ---
 
 ## Domain Architecture (DDD Contexts & Services)
