@@ -4,13 +4,13 @@ from pathlib import Path
 
 
 def test_readme_contains_quickstart_package_matrix():
-    """Verify README.md contains quick start sections for apt, yum/dnf, pip wheel, and docker/podman."""
+    """Verify README contains quick start sections for apt, yum/dnf, pip wheel, and docker."""
     readme = Path("README.md").read_text()
 
     assert "apt" in readme.lower(), "README.md must describe APT installation"
-    assert "yum" in readme.lower() or "dnf" in readme.lower(), "README.md must describe YUM/DNF installation"
+    assert "yum" in readme.lower() or "dnf" in readme.lower(), "README.md must describe YUM/DNF"
     assert "pip install" in readme.lower(), "README.md must describe pip wheel installation"
-    assert "docker" in readme.lower() or "podman" in readme.lower(), "README.md must describe Docker/Podman usage"
+    assert "docker" in readme.lower() or "podman" in readme.lower(), "README.md describe container"
 
 
 def test_acceptance_testing_contains_quickstart_matrix():
