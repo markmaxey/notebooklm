@@ -1,24 +1,23 @@
-#!/usr/bin/env bash
-# -*- coding: utf-8 -*-
+#!/usr/bin/env python3
 """Verification script for probing published GitHub Release assets and GHCR containers."""
 
-from argparse import ArgumentParser
 import json
 import sys
-from typing import Any
 import urllib.error
 import urllib.request
+from argparse import ArgumentParser
+from typing import Any
 
 DEFAULT_REPO = "markmaxey/notebookbridge"
 DEFAULT_TAG = "v2.9.0"
 
 
 def check_url_head(url: str, timeout: float = 10.0) -> tuple[bool, int]:
-    """Issue HTTP HEAD or GET request to verify resource exists (returns HTTP 200/302)."""
-    req = urllib.request.Request(url, method="HEAD")
+    """Issue HTTP HEAD request to verify resource exists (returns HTTP 200/302)."""
+    req = urllib.request.Request(url, method="HEAD")  # noqa: S310
     req.add_header("User-Agent", "NotebookBridge-Package-Verifier/2.9.0")
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
             return resp.status in (200, 301, 302), resp.status
     except urllib.error.HTTPError as err:
         if err.code in (200, 301, 302):
@@ -53,7 +52,7 @@ def verify_published_assets(
 
     assets_checked: list[dict[str, Any]] = []
     try:
-        with urllib.request.urlopen(req, timeout=10.0) as resp:
+        with urllib.request.urlopen(req, timeout=10.0) as resp:  # noqa: S310
             data = json.loads(resp.read().decode("utf-8"))
             for asset in data.get("assets", []):
                 download_url = asset.get("browser_download_url")
@@ -96,13 +95,13 @@ def main() -> None:
     all_pass = True
     print("\nRelease Assets Verification:")
     for asset in result.get("assets", []):
-        icon = "✓ PASS" if asset["available"] else "✗ FAIL"
+        icon = "PASS" if asset["available"] else "FAIL"
         if not asset["available"]:
             all_pass = False
         print(f"  [{icon}] {asset['name']} (HTTP {asset['status']})")
 
     ghcr = result.get("ghcr_container", {})
-    ghcr_icon = "✓ PASS" if ghcr.get("available") else "ℹ UNVERIFIED (Public GHCR Container Probe)"
+    ghcr_icon = "PASS" if ghcr.get("available") else "UNVERIFIED"
     print(f"\nGHCR Container Image Probe: [{ghcr_icon}] (HTTP {ghcr.get('status', 0)})")
 
     if all_pass:

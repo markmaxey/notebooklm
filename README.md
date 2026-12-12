@@ -127,6 +127,16 @@ docker run --rm -it ghcr.io/markmaxey/notebookbridge:latest --help
 podman run --rm -it ghcr.io/markmaxey/notebookbridge:latest --help
 ```
 
+##### E. Verifying Published Package Availability
+Verify published package assets (.deb, .rpm, .whl, binaries, Docker image) on GitHub Releases and GHCR without downloading full payload binaries:
+```bash
+# Run automated pytest verification probe:
+NOTEBOOKLM_CHECK_PUBLISHED=true uv run pytest tests/e2e/smoke/test_published_packages_probe.py -v --no-cov
+
+# Or run standalone CLI probe script:
+uv run python scripts/verify_published_packages.py --tag v2.9.0
+```
+
 ---
 
 ### Standalone Executables & Packages (Non-Technical Users)

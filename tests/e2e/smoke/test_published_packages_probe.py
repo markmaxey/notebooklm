@@ -3,7 +3,6 @@
 import os
 
 import pytest
-
 from scripts.verify_published_packages import verify_published_assets
 
 
@@ -21,7 +20,9 @@ def test_published_packages_probe_mock_mode():
 def test_published_packages_probe_live():
     """Opt-in live probe verifying v2.9.0 published assets on GitHub Releases."""
     if not os.getenv("NOTEBOOKLM_CHECK_PUBLISHED") and not os.getenv("NOTEBOOKLM_LIVE_SMOKE"):
-        pytest.skip("Opt-in live published package verification probe skipped. Set NOTEBOOKLM_CHECK_PUBLISHED=true to run.")
+        pytest.skip(
+            "Opt-in live published package probe skipped. Set NOTEBOOKLM_CHECK_PUBLISHED=true."
+        )
 
     res = verify_published_assets(repo="markmaxey/notebookbridge", tag="v2.9.0", mock_mode=False)
     assert res["status"] == "ok", f"Release metadata query failed: {res.get('error')}"
