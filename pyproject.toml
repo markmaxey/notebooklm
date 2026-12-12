@@ -124,6 +124,7 @@ ignore = [
 "scripts/**/*.py" = [
     "T201",     # print allowed in CLI scripts
     "INP001",   # implicit namespace package
+    "S310",     # urllib open allowed in verifier scripts
     "S603",     # subprocess call
     "S607",     # subprocess call
     "FBT001",   # boolean positional arg
