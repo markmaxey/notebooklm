@@ -4,6 +4,9 @@ set -euo pipefail
 # Build packages script for NotebookBridge
 # Output directory: dist/
 
+echo "=== Evaluating CI Security Vulnerability Gate ==="
+uv run python -c "from notebookbridge.services.ci_security_gate import CISecurityGate; gate = CISecurityGate(); report = gate.evaluate_vulnerabilities(); exit(report.exit_code)"
+
 echo "=== Building Python Wheel and Source Distribution with uv ==="
 uv build
 
