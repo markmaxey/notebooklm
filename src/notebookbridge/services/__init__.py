@@ -29,6 +29,10 @@ from notebookbridge.services.resource_recommender import (
 )
 from notebookbridge.services.semantic_clustering import SemanticClusteringEngine
 from notebookbridge.services.session_recovery import SessionCheckpoint, SessionRecoveryEngine
+from notebookbridge.services.streaming_compactor import (
+    StreamingCompactionReport,
+    StreamingCompactor,
+)
 from notebookbridge.services.subprocess_guard import (
     SubprocessExecutionError,
     SubprocessGuard,
@@ -71,6 +75,8 @@ __all__ = [
     "SessionRecoveryEngine",
     "SingleNotebookCompactionEngine",
     "SourcePruningEngine",
+    "StreamingCompactionReport",
+    "StreamingCompactor",
     "SubprocessExecutionError",
     "SubprocessGuard",
     "SubprocessGuardError",
