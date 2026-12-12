@@ -128,6 +128,7 @@ flowchart LR
         SECURITY_GATE["6. CISecurityGate evaluation"]
         MERMAID_VAL["7. validate-mermaid docs/architecture/*.md"]
         RELEASE_PROBE["8. Release Assets Probe (--mock)"]
+        LIVE_PROBE["9. Opt-In Live Probes (if --live)"]
     end
 
     subgraph PreCommitHooks ["Pre-commit Security & Guardrails (prek)"]

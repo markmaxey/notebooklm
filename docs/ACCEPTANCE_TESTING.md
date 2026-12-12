@@ -143,7 +143,8 @@ The acceptance test suite executes **without mocks** using real underlying syste
 | **Published Package Availability Probe** | `NOTEBOOKLM_CHECK_PUBLISHED=true uv run pytest tests/e2e/smoke/test_published_packages_probe.py -v --no-cov` | Verifies published release assets (.deb, .rpm, .whl, binaries, ghcr.io) exist and are downloadable via HTTP HEAD. |
 | **Standalone Package Probe Script** | `uv run python scripts/verify_published_packages.py --tag v3.0.0` | CLI verification script probing release asset availability without full binary downloads. |
 | **All Offline / Mock Tests** (Default) | `uv run pytest` | Runs all 320+ offline unit, integration, and CLI mock tests with 80%+ coverage gate. Live tests skip automatically. |
-| **All Local Pre-Commit Validation Gates** | `./scripts/validate_all.sh` | Executes full local build validation suite (dependencies, ruff linting, ruff formatting, ty type check, pytest, security gate, mermaid validation, release probe). |
+| **All Local Pre-Commit Validation Gates** (Offline) | `./scripts/validate_all.sh` | Executes full local build validation suite (dependencies, ruff linting, ruff formatting, ty type check, pytest, security gate, mermaid validation, release probe). |
+| **All Validation Gates + Live Acceptance Tests** (Opt-In) | `./scripts/validate_all.sh --live` | Executes all 8 local validation gates plus Step 9 zero-PII live acceptance tests & Google NotebookLM canary probes. |
 | **All Offline / Mock Tests** (Fast, No Cov) | `uv run pytest --no-cov` | Fast offline test execution bypassing coverage checks. |
 | **All Live Tests** (Acceptance + Probes) | `NOTEBOOKLM_LIVE_TEST=true NOTEBOOKLM_LIVE_SMOKE=true NOTEBOOKLM_LIVE_MULTI_SOURCE=true uv run pytest tests/step_defs/test_live_acceptance.py tests/e2e/smoke/test_notebooklm_live_probe.py -v --no-cov` | Executes all unmocked live acceptance workflows and Google NotebookLM canary probes. |
 | **Entire Test Suite** (Offline + Live All-In-One) | `NOTEBOOKLM_LIVE_TEST=true NOTEBOOKLM_LIVE_SMOKE=true NOTEBOOKLM_LIVE_MULTI_SOURCE=true uv run pytest -v --no-cov` | Executes every single test (all 323+ offline and live tests combined). |
@@ -236,7 +237,13 @@ export NOTEBOOKLM_LIVE_MULTI_SOURCE=true
 
 #### Part 2: Running All Live Test Suites (Opt-In)
 
-1. **Run ALL Live Acceptance & Canary Probe Tests Combined**:
+1. **Run Full Validation Suite Including Live Acceptance & Canary Probes**:
+   ```bash
+   ./scripts/validate_all.sh --live
+   ```
+   *Executes all 8 local validation gates plus Step 9 zero-PII live acceptance tests & Google NotebookLM canary probes.*
+
+2. **Run ALL Live Acceptance & Canary Probe Tests Combined**:
    ```bash
    NOTEBOOKLM_LIVE_TEST=true NOTEBOOKLM_LIVE_SMOKE=true NOTEBOOKLM_LIVE_MULTI_SOURCE=true uv run pytest tests/step_defs/test_live_acceptance.py tests/e2e/smoke/test_notebooklm_live_probe.py -v --no-cov
    ```

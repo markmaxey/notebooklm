@@ -160,8 +160,11 @@ uv sync --all-groups
 # Install Playwright browser engines
 uv run playwright install
 
-# Run complete local verification suite (pre-commit quality gate)
+# Run complete local verification suite (100% offline pre-commit quality gate)
 ./scripts/validate_all.sh
+
+# Run complete verification suite including opt-in live acceptance tests & canary probes
+./scripts/validate_all.sh --live
 ```
 
 ---
