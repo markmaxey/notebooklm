@@ -14,10 +14,10 @@ DEFAULT_TAG = "v3.0.0"
 
 def check_url_head(url: str, timeout: float = 10.0) -> tuple[bool, int]:
     """Issue HTTP HEAD request to verify resource exists (returns HTTP 200/302)."""
-    req = urllib.request.Request(url, method="HEAD")  # noqa: S310
+    req = urllib.request.Request(url, method="HEAD")
     req.add_header("User-Agent", "NotebookBridge-Package-Verifier/3.0.0")
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.status in (200, 301, 302), resp.status
     except urllib.error.HTTPError as err:
         if err.code in (200, 301, 302):
@@ -53,7 +53,7 @@ def verify_published_assets(
 
     assets_checked: list[dict[str, Any]] = []
     try:
-        with urllib.request.urlopen(req, timeout=10.0) as resp:  # noqa: S310
+        with urllib.request.urlopen(req, timeout=10.0) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             for asset in data.get("assets", []):
                 download_url = asset.get("browser_download_url")
