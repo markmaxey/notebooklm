@@ -773,55 +773,55 @@ Where:
 
 ---
 
-### Capability 21: Ethical Performance Acceleration Engine (v3.0.0 Planned)
+### Capability 21: Ethical Performance Acceleration Engine (v3.0.0 Completed)
 *Depends on Capability 0–20 core ingestion, extraction, and target provider engines.*
 - **Capability AC:** *System executes document parsing, web scraping, and notebook consolidation at maximum throughput via parallel worker pools, async streaming, payload caching, and zero-copy memory management while strictly adhering to ethical crawling policies (`robots.txt`, crawl delays, rate limits) and legal Fair Use bounds.*
 
 | Rank | Feature | Feature AC | Gherkin Feature File(s) | CoD | Job Size | WSJF | Status |
 | :---: | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| **21.1** | **Parallel Worker Pool & Async Extraction Engine** | Multi-worker batch parsing for heavy documents (PDF, DOCX, OCR) and async streaming HTTP fetching, constrained by domain rate limiters. | `tests/features/61_parallel_extraction_engine.feature` | 36 | 2 | **18.00** | Planned |
-| **21.2** | **Content-Addressed Payload Cache & Fast In-Memory Digest Index** | In-memory and disk-backed payload caching based on content SHA-256 digests to bypass duplicate parsing and fetching across execution runs. | `tests/features/62_payload_cache_index.feature` | 34 | 2 | **17.00** | Planned |
-| **21.3** | **Streaming Buffer & Zero-Copy Compaction Pipeline** | Streams large document bundles through paragraph deduplication and boilerplate scrubbing filters without high memory usage spikes. | `tests/features/63_streaming_compaction_pipeline.feature` | 32 | 2 | **16.00** | Planned |
+| **21.1** | **Parallel Worker Pool & Async Extraction Engine** | Multi-worker batch parsing for heavy documents (PDF, DOCX, OCR) and async streaming HTTP fetching, constrained by domain rate limiters. | [tests/features/61_parallel_extraction_engine.feature](../../tests/features/61_parallel_extraction_engine.feature) | 36 | 2 | **18.00** | Completed (`feat/layer21-1-parallel-extraction-engine` @ `dcbd4cf`) |
+| **21.2** | **Content-Addressed Payload Cache & Fast In-Memory Digest Index** | In-memory and disk-backed payload caching based on content SHA-256 digests to bypass duplicate parsing and fetching across execution runs. | [tests/features/62_payload_cache_index.feature](../../tests/features/62_payload_cache_index.feature) | 34 | 2 | **17.00** | Completed (`feat/layer21-2-payload-cache-index` @ `a214a72`) |
+| **21.3** | **Streaming Buffer & Zero-Copy Compaction Pipeline** | Streams large document bundles through paragraph deduplication and boilerplate scrubbing filters without high memory usage spikes. | [tests/features/63_streaming_compaction_pipeline.feature](../../tests/features/63_streaming_compaction_pipeline.feature) | 32 | 2 | **16.00** | Completed (`feat/layer21-3-streaming-compaction-pipeline` @ `d757f4a`) |
 
 #### Gherkin Traceability Matrix
 - **Feature 21.1: Parallel Worker Pool & Async Extraction Engine**
-  - **File:** `tests/features/61_parallel_extraction_engine.feature` (`Feature: 21.1 Parallel Worker Pool & Async Extraction Engine`)
+  - **File:** [tests/features/61_parallel_extraction_engine.feature](../../tests/features/61_parallel_extraction_engine.feature) (`Feature: 21.1 Parallel Worker Pool & Async Extraction Engine`)
     - `Scenario: Parallel document parsing across multi-worker process pool`
     - `Scenario: Async web fetch streaming respecting domain crawl delay policy`
     - `Scenario: Handling worker pool exception isolates failed item without halting batch`
 - **Feature 21.2: Content-Addressed Payload Cache & Fast In-Memory Digest Index**
-  - **File:** `tests/features/62_payload_cache_index.feature` (`Feature: 21.2 Content-Addressed Payload Cache & Fast In-Memory Digest Index`)
+  - **File:** [tests/features/62_payload_cache_index.feature](../../tests/features/62_payload_cache_index.feature) (`Feature: 21.2 Content-Addressed Payload Cache & Fast In-Memory Digest Index`)
     - `Scenario: Bypassing re-parsing for cached document matching content payload hash`
     - `Scenario: Cache invalidation on configuration or payload modification`
 - **Feature 21.3: Streaming Buffer & Zero-Copy Compaction Pipeline**
-  - **File:** `tests/features/63_streaming_compaction_pipeline.feature` (`Feature: 21.3 Streaming Buffer & Zero-Copy Compaction Pipeline`)
+  - **File:** [tests/features/63_streaming_compaction_pipeline.feature](../../tests/features/63_streaming_compaction_pipeline.feature) (`Feature: 21.3 Streaming Buffer & Zero-Copy Compaction Pipeline`)
     - `Scenario: Streaming large document bundle compaction under memory budget`
     - `Scenario: Preserving document boundary integrity during zero-copy streaming`
 
 
 ---
 
-### Capability 22: Automated Security Vulnerability & CVE Remediation Build Engine (v3.0.0 Planned)
+### Capability 22: Automated Security Vulnerability & CVE Remediation Build Engine (v3.0.0 Completed)
 *Depends on Capability 3 CI/CD infrastructure and pyproject.toml audit/lint toolchains.*
 - **Capability AC:** *Build process, local pre-commit hooks, and CI/CD pipelines automatically scan Python dependencies and repository code for CVEs and security flaws (`pip-audit`, `bandit`, `zizmor`, `detect-secrets`), auto-upgrading vulnerable packages via `uv` lock updates, and blocking insecure builds before merging.*
 
 | Rank | Feature | Feature AC | Gherkin Feature File(s) | CoD | Job Size | WSJF | Status |
 | :---: | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| **22.1** | **Automated Dependency CVE Audit & Auto-Upgrade Build Step** | Automatically audits dependencies with `pip-audit`, runs `uv lock --upgrade` on vulnerable packages, and re-verifies quality gates. | `tests/features/64_cve_audit_auto_upgrade.feature` | 38 | 2 | **19.00** | Planned |
-| **22.2** | **AST Code Security Analysis & Remediation Engine (`bandit` & `ruff` S-rules)** | Integrates AST static security analysis (`bandit` and `ruff` security rule group `S`) to detect and auto-remediate AST code security warnings. | `tests/features/65_ast_security_analysis.feature` | 36 | 2 | **18.00** | Planned |
-| **22.3** | **CI Vulnerability Gate & Automated Security Patching Workflow** | Enforces a strict security vulnerability pass gate in GitHub Actions CI and build scripts ([scripts/build_packages.sh](../../scripts/build_packages.sh)), generating PII-scrubbed diagnostic remediation logs. | `tests/features/66_ci_security_vulnerability_gate.feature` | 34 | 2 | **17.00** | Planned |
+| **22.1** | **Automated Dependency CVE Audit & Auto-Upgrade Build Step** | Automatically audits dependencies with `pip-audit`, runs `uv lock --upgrade` on vulnerable packages, and re-verifies quality gates. | [tests/features/64_cve_audit_auto_upgrade.feature](../../tests/features/64_cve_audit_auto_upgrade.feature) | 38 | 2 | **19.00** | Completed (`feat/layer22-1-cve-audit-auto-upgrade` @ `42902e3`) |
+| **22.2** | **AST Code Security Analysis & Remediation Engine (`bandit` & `ruff` S-rules)** | Integrates AST static security analysis (`bandit` and `ruff` security rule group `S`) to detect and auto-remediate AST code security warnings. | [tests/features/65_ast_security_analysis.feature](../../tests/features/65_ast_security_analysis.feature) | 36 | 2 | **18.00** | Completed (`feat/layer22-2-ast-security-analysis` @ `f440fbd`) |
+| **22.3** | **CI Vulnerability Gate & Automated Security Patching Workflow** | Enforces a strict security vulnerability pass gate in GitHub Actions CI and build scripts ([scripts/build_packages.sh](../../scripts/build_packages.sh)), generating PII-scrubbed diagnostic remediation logs. | [tests/features/66_ci_security_vulnerability_gate.feature](../../tests/features/66_ci_security_vulnerability_gate.feature) | 34 | 2 | **17.00** | Completed (`feat/layer22-3-ci-security-vulnerability-gate` @ `59801e8`) |
 
 #### Gherkin Traceability Matrix
 - **Feature 22.1: Automated Dependency CVE Audit & Auto-Upgrade Build Step**
-  - **File:** `tests/features/64_cve_audit_auto_upgrade.feature` (`Feature: 22.1 Automated Dependency CVE Audit & Auto-Upgrade Build Step`)
+  - **File:** [tests/features/64_cve_audit_auto_upgrade.feature](../../tests/features/64_cve_audit_auto_upgrade.feature) (`Feature: 22.1 Automated Dependency CVE Audit & Auto-Upgrade Build Step`)
     - `Scenario: Automated CVE audit identifies vulnerable dependency and bumps package lock`
     - `Scenario: Halting build when dependency CVE upgrade causes quality gate failure`
 - **Feature 22.2: AST Code Security Analysis & Remediation Engine (`bandit` & `ruff` S-rules)**
-  - **File:** `tests/features/65_ast_security_analysis.feature` (`Feature: 22.2 AST Code Security Analysis & Remediation Engine`)
+  - **File:** [tests/features/65_ast_security_analysis.feature](../../tests/features/65_ast_security_analysis.feature) (`Feature: 22.2 AST Code Security Analysis & Remediation Engine`)
     - `Scenario: Static AST security check detects unsafe file permission patterns`
     - `Scenario: Auto-fixing remediable AST security warnings in pre-commit and CI`
 - **Feature 22.3: CI Vulnerability Gate & Automated Security Patching Workflow**
-  - **File:** `tests/features/66_ci_security_vulnerability_gate.feature` (`Feature: 22.3 CI Vulnerability Gate & Automated Security Patching Workflow`)
+  - **File:** [tests/features/66_ci_security_vulnerability_gate.feature](../../tests/features/66_ci_security_vulnerability_gate.feature) (`Feature: 22.3 CI Vulnerability Gate & Automated Security Patching Workflow`)
     - `Scenario: CI security gate blocks build execution on un-remediated high CVE`
     - `Scenario: Build script generates sanitized security remediation log on security failure`
 
